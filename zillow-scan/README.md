@@ -14,7 +14,12 @@ Provo, Orem, Lehi, American Fork, Springville, Spanish Fork, Payson, Pleasant Gr
 2. Save the raw results to `/mnt/project-files/leads/zillow-snapshots/<YYYY-MM-DD>/`.
 3. Run `python3 zillow-scan/diff_snapshots.py <yesterday> <today> /mnt/project-files/leads/new-seller-leads-<date>.csv`.
 4. For new Tier A FSBOs, look up the Zestimate and add a one-line talking point.
-5. Append new leads to the lead tracker and post a short summary in the project.
+5. For each "Stale listing dropped off (likely expired)" row:
+   - Search that city with `homeStatuses: ["recentlySold"]` and drop the address if it sold.
+   - Get the Zestimate and its top comp with `get_zestimate`.
+   - Fill the expired-listing call script, text and letter from `/mnt/project-files/leads/seller-scripts.md` section 4 with the address, city, last list price, comp address and comp price. Save them to `/mnt/project-files/leads/expired-drafts-<date>.md`.
+   - Mark each one: "Confirm expired in MLS and check DNC before contacting."
+6. Append new leads to the lead tracker and post a short summary in the project that links the drafts file.
 
 ## Rules
 - Don't contact anyone. The scan only produces lists.
