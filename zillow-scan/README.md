@@ -19,7 +19,11 @@ Provo, Orem, Lehi, American Fork, Springville, Spanish Fork, Payson, Pleasant Gr
    - Get the Zestimate and its top comp with `get_zestimate`. If it says "The listing price ... is a key input", the home is still listed (likely pending or a builder listing): skip it. Also skip 2025+ builds with lot numbers (builder spec homes).
    - Fill the expired-listing call script, text and letter from `/mnt/project-files/leads/seller-scripts.md` section 4 with the address, city, last list price, comp address and comp price. Save them to `/mnt/project-files/leads/expired-drafts-<date>.md`.
    - Mark each one: "Confirm expired in MLS and check DNC before contacting."
+   - Check the previous day's expired list: if any of those homes are back in today's stale results, it was a Zillow blip. Mark them "not expired" in the tracker and the drafts file, and say so in the summary.
 6. Append new leads to the lead tracker and post a short summary in the project that links the drafts file.
+
+## Rebuilding snapshots
+`snap.py <since-ISO-time> <out_dir>` rebuilds the three snapshot files from this session's transcript, for when search results were shown inline instead of saved to disk.
 
 ## Rules
 - Don't contact anyone. The scan only produces lists.
